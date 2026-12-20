@@ -72,11 +72,23 @@ def profile(p: pathlib.Path) -> pathlib.Path:
     flags = []
     if (d := df.duplicated().sum()):
         flags.append(f"- {d:,} lignes strictement dupliquees")
+    if (br := df.isna().all(axis=1).sum()):
+        flags.append(f"- {br:,} lignes entierement vides")
     for c in df.columns:
+        r = df[c].isna().mean() if len(df) else 0
         if df[c].isna().all():
             flags.append(f"- `{c}` est entierement vide")
-        elif len(df) and df[c].isna().mean() > 0.5:
-            flags.append(f"- `{c}` vide a {df[c].isna().mean()*100:.0f}%")
+        elif r > 0.5:
+            flags.append(f"- `{c}` vide a {r*100:.0f}% — colonne peu exploitable")
+        elif r > 0:
+            flags.append(f"- `{c}` : {df[c].isna().sum():,} valeur(s) manquante(s) ({r*100:.0f}%)")
+    for c in df.select_dtypes("number").columns:
+        if (neg := (df[c] < 0).sum()):
+            flags.append(f"- `{c}` contient {neg:,} valeur(s) negative(s)")
+    for c in df.select_dtypes(include=["object", "str"]).columns:
+        nb = df[c].dropna().astype(str)
+        if len(nb) and (ws := (nb != nb.str.strip()).sum()):
+            flags.append(f"- `{c}` : {ws:,} valeur(s) avec espaces en trop")
     L += ["", "## Points d'attention", ""] + (flags or ["- Rien a signaler."])
     L += ["", "## Apercu", "", df.head(10).to_markdown(index=False)]
 
