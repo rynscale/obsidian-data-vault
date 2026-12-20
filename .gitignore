@@ -1,0 +1,82 @@
+# =============================================================
+#  REPO PUBLIC — regle unique :
+#  on versionne la MACHINE (scripts, templates, config),
+#  jamais la MATIERE (donnees, clients, dashboards remplis).
+#  Dans le doute : ca ne part pas.
+# =============================================================
+
+# ---------- 1. SECRETS (ne doit JAMAIS sortir) ----------
+credentials.md
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+client_secret*.json
+*client_secret*.json
+*credentials*.json
+token.json
+*token*.json
+service-account*.json
+.netrc
+.htpasswd
+
+# ---------- 2. DONNEES BRUTES & CLIENTS ----------
+# (dossiers visibles via .gitkeep, contenu jamais pousse)
+data/**
+exports/**
+dashboards/**
+dashboard/**
+!data/
+!data/raw/
+!data/clean/
+!exports/
+!dashboards/
+!**/.gitkeep
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+
+# ---------- 3. ANALYSES (contiennent des donnees clients) ----------
+analysis/**
+notebooks/**
+!analysis/
+!notebooks/
+*.ipynb
+
+# ---------- 4. PII / medias perso ----------
+*.pdf
+*.mp3
+*.mp4
+*.wav
+*.mov
+
+# ---------- 5. CONFIG LOCALE (fuite chemins + IDs, aucun interet public) ----------
+.claude/
+.claudian/
+.trash/
+.obsidian/workspace*
+.obsidian/plugins/
+.obsidian/graph.json
+
+# ---------- 6. PYTHON ----------
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.ruff_cache/
+
+# ---------- 7. OS ----------
+.DS_Store
+Thumbs.db
+
+# ---------- 8. toujours garder les marqueurs de dossier ----------
+!**/.gitkeep
