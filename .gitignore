@@ -1,82 +1,81 @@
 # =============================================================
-#  REPO PUBLIC — regle unique :
-#  on versionne la MACHINE (scripts, templates, config),
-#  jamais la MATIERE (donnees, clients, dashboards remplis).
-#  Dans le doute : ca ne part pas.
+#  REPO PUBLIC — architecture LISTE BLANCHE
+#  Tout est ignore par defaut. On autorise explicitement, un par un.
+#  Consequence : une note, un CSV ou un export que tu crees
+#  n'ira JAMAIS en public tant qu'il n'est pas ajoute ici.
 # =============================================================
 
-# ---------- 1. SECRETS (ne doit JAMAIS sortir) ----------
+# ---------- TOUT est refuse ----------
+/*
+/.*
+
+# ---------- Autorisations racine ----------
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/scripts/
+!/data/
+!/analysis/
+!/dashboards/
+!/exports/
+!/notebooks/
+!/.obsidian/
+
+# ---------- scripts/ : uniquement du code ----------
+scripts/*
+!scripts/*.py
+!scripts/*.sh
+!scripts/.gitkeep
+
+# ---------- dossiers de donnees : structure seulement, jamais le contenu ----------
+data/*
+!data/raw/
+!data/clean/
+!data/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+data/clean/*
+!data/clean/.gitkeep
+analysis/*
+!analysis/.gitkeep
+dashboards/*
+!dashboards/.gitkeep
+exports/*
+!exports/.gitkeep
+notebooks/*
+!notebooks/.gitkeep
+
+# ---------- .obsidian/ : config seulement, pas les plugins tiers ----------
+.obsidian/*
+!.obsidian/app.json
+!.obsidian/appearance.json
+!.obsidian/core-plugins.json
+!.obsidian/community-plugins.json
+
+# ---------- FILET DE SECURITE (meme si autorise par erreur plus haut) ----------
 credentials.md
 .env
 .env.*
+*client_secret*.json
+*credentials*.json
+*token*.json
+service-account*.json
 *.pem
 *.key
 *.p12
-*.pfx
-client_secret*.json
-*client_secret*.json
-*credentials*.json
-token.json
-*token*.json
-service-account*.json
 .netrc
 .htpasswd
-
-# ---------- 2. DONNEES BRUTES & CLIENTS ----------
-# (dossiers visibles via .gitkeep, contenu jamais pousse)
-data/**
-exports/**
-dashboards/**
-dashboard/**
-!data/
-!data/raw/
-!data/clean/
-!exports/
-!dashboards/
-!**/.gitkeep
 *.csv
 *.tsv
 *.xlsx
 *.xls
 *.parquet
 *.db
-*.sqlite
-*.sqlite3
+*.sqlite*
 *.duckdb
-
-# ---------- 3. ANALYSES (contiennent des donnees clients) ----------
-analysis/**
-notebooks/**
-!analysis/
-!notebooks/
-*.ipynb
-
-# ---------- 4. PII / medias perso ----------
 *.pdf
 *.mp3
 *.mp4
 *.wav
 *.mov
-
-# ---------- 5. CONFIG LOCALE (fuite chemins + IDs, aucun interet public) ----------
-.claude/
-.claudian/
-.trash/
-.obsidian/workspace*
-.obsidian/plugins/
-.obsidian/graph.json
-
-# ---------- 6. PYTHON ----------
-.venv/
-venv/
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-.ruff_cache/
-
-# ---------- 7. OS ----------
 .DS_Store
-Thumbs.db
-
-# ---------- 8. toujours garder les marqueurs de dossier ----------
-!**/.gitkeep
