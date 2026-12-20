@@ -4,7 +4,7 @@ Poste de travail pour l'analyse de donnees : on depose un fichier, on recoit une
 
 ## Principe
 
-Ce repo versionne **la machine, pas la matiere**. Le code d'analyse est public ; les donnees ne quittent jamais la machine locale.
+Ce repo versionne **la machine, pas la matiere**. Le code d'analyse est public ; les donnees ne quittent jamais la machine locale (elles partent vers un repo prive separe).
 
 ```
 data/raw/      donnees deposees        (local)
@@ -22,7 +22,7 @@ scripts/       code d'analyse          (public)
 ./scripts/setup_env.sh                                  # construit l'env Python
 .venv/bin/python scripts/profile_data.py                # profile tout data/raw/
 .venv/bin/python scripts/profile_data.py data/raw/x.csv # un fichier precis
-./scripts/save.sh "message"                             # commit + push
+./scripts/sync.sh "message"                             # sauvegarde tout
 ```
 
 ## Scripts
@@ -30,7 +30,9 @@ scripts/       code d'analyse          (public)
 | Script | Role |
 |---|---|
 | `profile_data.py` | Profile un fichier (CSV/Excel/JSON/Parquet) : dimensions, types, taux de remplissage, doublons, stats, apercu. Sort une note Markdown. |
-| `save.sh` | Commit + push, avec garde-fou qui bloque si un secret tente de passer. |
+| `sync.sh` | Sauvegarde tout : le code ici, le contenu vers un repo prive. |
+| `save.sh` | Commit + push du code, avec garde-fou qui bloque si un secret tente de passer. |
+| `backup.sh` | Sauvegarde le contenu du vault vers le repo prive (liste explicite, secrets exclus par construction). |
 | `setup_env.sh` | (Re)construit l'environnement Python. |
 
 ## Stack
